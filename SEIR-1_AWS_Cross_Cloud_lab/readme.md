@@ -1,6 +1,6 @@
 # Balerica Bank — Entra ID, AWS IAM Identity Center & Managed Microsoft AD
 
-## SEIR Foundations — Module 1
+## SEIR-1 — AWS Connectivity: Module 1
 
 This lab builds a complete cross-cloud workforce identity and authorization architecture using:
 
