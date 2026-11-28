@@ -525,7 +525,7 @@ class Checker:
                 "ssm", "send-command",
                 "--instance-ids", self.instance_id,
                 "--document-name", "AWS-RunPowerShellScript",
-                "--comment", "SEIR Gates 1-5 read-only verification",
+                "--comment", "SEIR Balerica Bank Gate 02 read-only verification",
                 "--parameters", parameters,
             ],
             region=self.args.aws_region,
