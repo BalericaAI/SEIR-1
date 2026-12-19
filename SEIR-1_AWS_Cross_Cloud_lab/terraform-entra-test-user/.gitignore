@@ -1,0 +1,23 @@
+# ---------------------------------------------------------------------------
+# .gitignore — keeps Terraform state and secrets out of git
+# ---------------------------------------------------------------------------
+
+# Local state files. NEVER commit these: terraform.tfstate stores every
+# resource attribute, including the Entra user's password, in plaintext.
+*.tfstate
+*.tfstate.*
+
+# Local provider cache created by `terraform init`.
+.terraform/
+
+# Variable files that may hold real values (the committed example is enough).
+terraform.tfvars
+*.auto.tfvars
+*.auto.tfvars.json
+
+# Saved plan files can also embed sensitive values.
+*.tfplan
+
+# Crash logs.
+crash.log
+crash.*.log
