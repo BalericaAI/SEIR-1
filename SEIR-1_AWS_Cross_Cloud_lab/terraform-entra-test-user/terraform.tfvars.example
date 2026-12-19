@@ -1,0 +1,20 @@
+# ---------------------------------------------------------------------------
+# terraform.tfvars.example
+# ---------------------------------------------------------------------------
+# Copy to terraform.tfvars and edit. DO NOT commit terraform.tfvars with a real
+# password. Best practice: leave user_password OUT of this file and instead run
+#   export TF_VAR_user_password='<strong-password>'   (macOS/Linux)
+#   $env:TF_VAR_user_password='<strong-password>'     (PowerShell)
+
+tenant_id           = "3971b318-cc27-494d-bba0-79f09e74a8ab"
+user_principal_name = "test@balerica-ai.org"
+display_name        = "Cross-Cloud Test (SEIR)"
+mail_nickname       = "test"
+
+# Prefer the TF_VAR_user_password env var over uncommenting this:
+# user_password = "REPLACE-with-a-strong-password"
+
+force_password_change = false
+
+# Optional group assignment(s) — e.g. AWS_Balerica_Operators:
+# group_object_ids = ["60f7875e-3858-4c96-b452-0a3178ffee51"]
