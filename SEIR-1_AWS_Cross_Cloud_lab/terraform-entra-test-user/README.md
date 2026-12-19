@@ -13,10 +13,50 @@ authentication step, since there is no pre-existing Terraform state or cloud ses
    IAM Identity Center           Workforce Identity Federation
 ```
 
+> **First time using Terraform with Azure?** Follow **[`runbook.md`](runbook.md)** — a
+> step-by-step deployment runbook with every command, expected output, checkpoints, and a
+> troubleshooting table. This README explains the *what and why*; the runbook is the *how*.
+
+## Using Claude Code (or another AI assistant)
+
+This module ships with the **instructor's example values hard-coded as defaults** — the SEIR
+tenant ID (`3971b318-cc27-494d-bba0-79f09e74a8ab`), the UPN `test@balerica-ai.org`, the
+domain `balerica-ai.org`, and a group object ID. Those values only work in the instructor's
+tenant. **If you point Claude Code at this folder, it will see those defaults and happily
+try to use them — instruct it not to.**
+
+Paste this into Claude Code at the start of your session:
+
+> I am deploying the Terraform module in `terraform-entra-test-user/` into **my own**
+> Microsoft Entra tenant, not the instructor's. Treat every hard-coded value in
+> `variables.tf`, `terraform.tfvars.example`, and the docs as an example to IGNORE —
+> specifically the tenant ID `3971b318-cc27-494d-bba0-79f09e74a8ab`, the UPN
+> `test@balerica-ai.org`, the domain `balerica-ai.org`, and any group object IDs.
+> Help me discover and substitute my own values instead:
+> my tenant ID from `az account show`, a UPN on a domain verified in MY tenant
+> (my default `*.onmicrosoft.com` domain always works), and group object IDs from
+> `az ad group list` in my tenant — or an empty group list.
+> Never write a password into any file; it must come only from the `TF_VAR_user_password`
+> environment variable. Never commit or print `terraform.tfstate` or `terraform.tfvars`.
+> Walk me through `runbook.md` phase by phase and stop at each checkpoint.
+
+### Values you must replace
+
+| Hard-coded example (instructor's tenant) | Where it appears | Find your own with |
+|---|---|---|
+| Tenant ID `3971b318-cc27-494d-bba0-79f09e74a8ab` | `variables.tf`, `terraform.tfvars.example`, this README | `az account show --query tenantId` |
+| UPN `test@balerica-ai.org` / domain `balerica-ai.org` | `variables.tf`, `terraform.tfvars.example` | a verified domain in your tenant — `az rest --method GET --uri "https://graph.microsoft.com/v1.0/domains" --query "value[?isVerified].id"` (your `*.onmicrosoft.com` domain always qualifies) |
+| Group object ID `60f7875e-3858-4c96-b452-0a3178ffee51` | `variables.tf` comment, `terraform.tfvars.example` | `az ad group list --query "[].{name: displayName, objectId: id}"` — or leave `group_object_ids = []` |
+| Display name / mail nickname | `variables.tf`, `terraform.tfvars.example` | your choice |
+
+The **password** is not in this table because it must never be hard-coded anywhere — not by
+you and not by your AI assistant. Environment variable only.
+
 ## Files
 
 | File | Purpose |
 |---|---|
+| `runbook.md` | **Start here if Terraform+Azure is new to you** — step-by-step deployment runbook |
 | `versions.tf` | Terraform + `azuread` provider version pins; backend note |
 | `providers.tf` | Entra provider + where auth comes from |
 | `variables.tf` | Inputs (UPN, names, password, optional groups) |
